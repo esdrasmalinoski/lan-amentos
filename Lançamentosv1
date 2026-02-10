@@ -1,0 +1,566 @@
+{/* Metas */}
+    {activeTab === 'metas' && (
+      <div className="space-y-6">
+        <div className="bg-white rounded-lg shadow-md p-6">
+          <h2 className="text-2xl font-bold text-gray-800 mb-6">Metas e Investimento</h2>
+          
+          <h3 className="text-lg font-semibold text-gray-700 mb-4">Investimento em Tráfego</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Investimento Total</label>
+              <input
+                type="number"
+                value={data.metas.investimentoTotal}
+                onChange={(e) => setData({...data, metas: {...data.metas, investimentoTotal: parseFloat(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Investimento Captura</label>
+              <input
+                type="number"
+                value={data.metas.investimentoCaptura}
+                onChange={(e) => setData({...data, metas: {...data.metas, investimentoCaptura: parseFloat(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Investimento Aquecimento</label>
+              <input
+                type="number"
+                value={data.metas.investimentoAquecimento}
+                onChange={(e) => setData({...data, metas: {...data.metas, investimentoAquecimento: parseFloat(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Investimento Conteúdo</label>
+              <input
+                type="number"
+                value={data.metas.investimentoConteudo}
+                onChange={(e) => setData({...data, metas: {...data.metas, investimentoConteudo: parseFloat(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+          </div>
+
+          <h3 className="text-lg font-semibold text-gray-700 mb-4">Produto</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Valor do Ingresso</label>
+              <input
+                type="number"
+                value={data.metas.valorIngresso}
+                onChange={(e) => setData({...data, metas: {...data.metas, valorIngresso: parseFloat(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Custo por Ingresso</label>
+              <input
+                type="number"
+                value={data.metas.custoIngresso}
+                onChange={(e) => setData({...data, metas: {...data.metas, custoIngresso: parseFloat(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+          </div>
+
+          <h3 className="text-lg font-semibold text-gray-700 mb-4">Metas de Captura</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Meta de Leads (Baixa)</label>
+              <input
+                type="number"
+                value={data.metas.metaLeadsBaixa}
+                onChange={(e) => setData({...data, metas: {...data.metas, metaLeadsBaixa: parseInt(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Meta de Leads (Média)</label>
+              <input
+                type="number"
+                value={data.metas.metaLeadsMedia}
+                onChange={(e) => setData({...data, metas: {...data.metas, metaLeadsMedia: parseInt(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Meta de Leads (Alta)</label>
+              <input
+                type="number"
+                value={data.metas.metaLeadsAlta}
+                onChange={(e) => setData({...data, metas: {...data.metas, metaLeadsAlta: parseInt(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Custo por Lead Máximo</label>
+              <input
+                type="number"
+                value={data.metas.custoLeadMaximo}
+                onChange={(e) => setData({...data, metas: {...data.metas, custoLeadMaximo: parseFloat(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+          </div>
+
+          <h3 className="text-lg font-semibold text-gray-700 mb-4">Metas de Engajamento</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Grupo WhatsApp</label>
+              <input
+                type="number"
+                value={data.metas.grupoWhatsapp}
+                onChange={(e) => setData({...data, metas: {...data.metas, grupoWhatsapp: parseInt(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Visualizações Ao Vivo</label>
+              <input
+                type="number"
+                value={data.metas.visualizacoesAoVivo}
+                onChange={(e) => setData({...data, metas: {...data.metas, visualizacoesAoVivo: parseInt(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+          </div>
+
+          <h3 className="text-lg font-semibold text-gray-700 mb-4">Metas de Faturamento</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Faturamento (Baixo)</label>
+              <input
+                type="number"
+                value={data.metas.faturamentoBaixo}
+                onChange={(e) => setData({...data, metas: {...data.metas, faturamentoBaixo: parseFloat(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+              <p className="text-xs text-gray-500 mt-1">ROI: {calcularROI(data.metas.faturamentoBaixo)}%</p>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Faturamento (Médio)</label>
+              <input
+                type="number"
+                value={data.metas.faturamentoMedio}
+                onChange={(e) => setData({...data, metas: {...data.metas, faturamentoMedio: parseFloat(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+              <p className="text-xs text-gray-500 mt-1">ROI: {calcularROI(data.metas.faturamentoMedio)}%</p>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Faturamento (Alto)</label>
+              <input
+                type="number"
+                value={data.metas.faturamentoAlto}
+                onChange={(e) => setData({...data, metas: {...data.metas, faturamentoAlto: parseFloat(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+              <p className="text-xs text-gray-500 mt-1">ROI: {calcularROI(data.metas.faturamentoAlto)}%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {/* Estratégias */}
+    {activeTab === 'estrategias' && (
+      <div className="bg-white rounded-lg shadow-md p-6">
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-2xl font-bold text-gray-800">Estratégias e Tarefas</h2>
+          <button
+            onClick={addEstrategia}
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2 transition-colors"
+          >
+            <Plus className="w-4 h-4" />
+            Adicionar Estratégia
+          </button>
+        </div>
+        <div className="space-y-4">
+          {data.estrategias.map((estrategia, index) => (
+            <div key={index} className="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <input
+                  type="text"
+                  value={estrategia.tarefa}
+                  onChange={(e) => updateEstrategia(index, 'tarefa', e.target.value)}
+                  placeholder="Nome da Tarefa"
+                  className="p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+                <input
+                  type="text"
+                  value={estrategia.descricao}
+                  onChange={(e) => updateEstrategia(index, 'descricao', e.target.value)}
+                  placeholder="Descrição"
+                  className="md:col-span-2 p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+                <input
+                  type="date"
+                  value={estrategia.prazo}
+                  onChange={(e) => updateEstrategia(index, 'prazo', e.target.value)}
+                  className="p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+                <input
+                  type="text"
+                  value={estrategia.responsavel}
+                  onChange={(e) => updateEstrategia(index, 'responsavel', e.target.value)}
+                  placeholder="Responsável"
+                  className="p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+              </div>
+              <div className="flex items-center justify-between mt-4">
+                <select
+                  value={estrategia.status}
+                  onChange={(e) => updateEstrategia(index, 'status', e.target.value)}
+                  className="p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                  <option value="A fazer">A fazer</option>
+                  <option value="Em andamento">Em andamento</option>
+                  <option value="Concluído">Concluído</option>
+                  <option value="Bloqueado">Bloqueado</option>
+                </select>
+                <button
+                  onClick={() => removeEstrategia(index)}
+                  className="bg-red-500 text-white p-2 rounded hover:bg-red-600 transition-colors"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          ))}
+          {data.estrategias.length === 0 && (
+            <p className="text-gray-500 text-center py-8">Nenhuma estratégia adicionada. Clique em "Adicionar Estratégia" para começar.</p>
+          )}
+        </div>
+      </div>
+    )}
+
+    {/* Tráfego */}
+    {activeTab === 'trafego' && (
+      <div className="space-y-6">
+        <div className="bg-white rounded-lg shadow-md p-6">
+          <h2 className="text-2xl font-bold text-gray-800 mb-6">Configuração de Tráfego</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Verba Total Aula 1</label>
+              <input
+                type="number"
+                value={data.trafego.verbaTotalAula1}
+                onChange={(e) => setData({...data, trafego: {...data.trafego, verbaTotalAula1: parseFloat(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Dias Ativos</label>
+              <input
+                type="number"
+                value={data.trafego.diasAtivos}
+                onChange={(e) => setData({...data, trafego: {...data.trafego, diasAtivos: parseInt(e.target.value) || 1}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Verba Diária</label>
+              <div className="w-full p-2 border border-gray-200 rounded bg-gray-50 text-gray-700 font-semibold">
+                {formatCurrency(parseFloat(calcularVerbaDiaria()))}
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Distribuição (%)</label>
+              <input
+                type="number"
+                min="0"
+                max="100"
+                value={data.trafego.distribuicaoPercentual}
+                onChange={(e) => {
+                  const val = Math.min(100, Math.max(0, parseInt(e.target.value) || 0));
+                  setData({...data, trafego: {...data.trafego, distribuicaoPercentual: val, captacaoPercentual: 100 - val}});
+                }}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+              <p className="text-sm text-gray-600 mt-1">Verba: {formatCurrency(parseFloat(calcularVerbaDistribuicao()))}</p>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Captação (%)</label>
+              <input
+                type="number"
+                min="0"
+                max="100"
+                value={data.trafego.captacaoPercentual}
+                onChange={(e) => {
+                  const val = Math.min(100, Math.max(0, parseInt(e.target.value) || 0));
+                  setData({...data, trafego: {...data.trafego, captacaoPercentual: val, distribuicaoPercentual: 100 - val}});
+                }}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+              <p className="text-sm text-gray-600 mt-1">Verba: {formatCurrency(parseFloat(calcularVerbaCaptura()))}</p>
+            </div>
+          </div>
+
+          <div className="flex justify-between items-center mb-4">
+            <h3 className="text-xl font-semibold text-gray-800">Avatares</h3>
+            <button
+              onClick={addAvatar}
+              className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2 transition-colors text-sm"
+            >
+              <Plus className="w-4 h-4" />
+              Adicionar Avatar
+            </button>
+          </div>
+
+          <div className="space-y-3">
+            {data.trafego.avatares.map((avatar, index) => (
+              <div key={index} className="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                <div className="flex gap-3 items-start">
+                  <input
+                    type="text"
+                    value={avatar.nome}
+                    onChange={(e) => updateAvatar(index, 'nome', e.target.value)}
+                    placeholder="Nome do Avatar"
+                    className="flex-1 p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                  <textarea
+                    value={avatar.descricao}
+                    onChange={(e) => updateAvatar(index, 'descricao', e.target.value)}
+                    placeholder="Descrição do avatar (características, dores, objetivos)"
+                    className="flex-[2] p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent min-h-[80px]"
+                  />
+                  <button
+                    onClick={() => removeAvatar(index)}
+                    className="bg-red-500 text-white p-2 rounded hover:bg-red-600 transition-colors"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
+            {data.trafego.avatares.length === 0 && (
+              <p className="text-gray-500 text-center py-8">Nenhum avatar adicionado. Clique em "Adicionar Avatar" para começar.</p>
+            )}
+          </div>
+        </div>
+      </div>
+    )}
+
+    {/* Criativos */}
+    {activeTab === 'criativos' && (
+      <div className="space-y-6">
+        <div className="bg-white rounded-lg shadow-md p-6">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-2xl font-bold text-gray-800">Criativos de Distribuição</h2>
+            <button
+              onClick={() => addCriativo('distribuicao')}
+              className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2 transition-colors"
+            >
+              <Plus className="w-4 h-4" />
+              Adicionar Criativo
+            </button>
+          </div>
+          <div className="space-y-4">
+            {data.criativos.distribuicao.map((criativo, index) => (
+              <div key={index} className="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <select
+                    value={criativo.formato}
+                    onChange={(e) => updateCriativo('distribuicao', index, 'formato', e.target.value)}
+                    className="p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  >
+                    <option value="VID">VID</option>
+                    <option value="IMG">IMG</option>
+                    <option value="CAR">CAR</option>
+                  </select>
+                  <input
+                    type="text"
+                    value={criativo.descricao}
+                    onChange={(e) => updateCriativo('distribuicao', index, 'descricao', e.target.value)}
+                    placeholder="Descrição do criativo"
+                    className="md:col-span-2 p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                  <input
+                    type="date"
+                    value={criativo.prazo}
+                    onChange={(e) => updateCriativo('distribuicao', index, 'prazo', e.target.value)}
+                    className="p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+                <div className="flex items-center justify-between mt-4">
+                  <select
+                    value={criativo.status}
+                    onChange={(e) => updateCriativo('distribuicao', index, 'status', e.target.value)}
+                    className="p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  >
+                    <option value="A fazer">A fazer</option>
+                    <option value="Em produção">Em produção</option>
+                    <option value="Em revisão">Em revisão</option>
+                    <option value="Aprovado">Aprovado</option>
+                    <option value="No ar">No ar</option>
+                  </select>
+                  <button
+                    onClick={() => removeCriativo('distribuicao', index)}
+                    className="bg-red-500 text-white p-2 rounded hover:bg-red-600 transition-colors"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
+            {data.criativos.distribuicao.length === 0 && (
+              <p className="text-gray-500 text-center py-8">Nenhum criativo adicionado.</p>
+            )}
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg shadow-md p-6">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-2xl font-bold text-gray-800">Criativos de Captura</h2>
+            <button
+              onClick={() => addCriativo('captura')}
+              className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2 transition-colors"
+            >
+              <Plus className="w-4 h-4" />
+              Adicionar Criativo
+            </button>
+          </div>
+          <div className="space-y-4">
+            {data.criativos.captura.map((criativo, index) => (
+              <div key={index} className="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <select
+                    value={criativo.formato}
+                    onChange={(e) => updateCriativo('captura', index, 'formato', e.target.value)}
+                    className="p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  >
+                    <option value="VID">VID</option>
+                    <option value="IMG">IMG</option>
+                    <option value="CAR">CAR</option>
+                  </select>
+                  <input
+                    type="text"
+                    value={criativo.descricao}
+                    onChange={(e) => updateCriativo('captura', index, 'descricao', e.target.value)}
+                    placeholder="Descrição do criativo"
+                    className="md:col-span-2 p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                  <input
+                    type="date"
+                    value={criativo.prazo}
+                    onChange={(e) => updateCriativo('captura', index, 'prazo', e.target.value)}
+                    className="p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+                <div className="flex items-center justify-between mt-4">
+                  <select
+                    value={criativo.status}
+                    onChange={(e) => updateCriativo('captura', index, 'status', e.target.value)}
+                    className="p-
+{/* Métricas */}
+    {activeTab === 'metricas' && (
+      <div className="space-y-6">
+        <div className="bg-white rounded-lg shadow-md p-6">
+          <h2 className="text-2xl font-bold text-gray-800 mb-6">Métricas do Lançamento</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Leads Capturados</label>
+              <input
+                type="number"
+                value={data.metricas.leadsCapturados}
+                onChange={(e) => setData({...data, metricas: {...data.metricas, leadsCapturados: parseInt(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Custo Real por Lead</label>
+              <input
+                type="number"
+                step="0.01"
+                value={data.metricas.custoRealLead}
+                onChange={(e) => setData({...data, metricas: {...data.metricas, custoRealLead: parseFloat(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Leads no Grupo</label>
+              <input
+                type="number"
+                value={data.metricas.leadsGrupo}
+                onChange={(e) => setData({...data, metricas: {...data.metricas, leadsGrupo: parseInt(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Visualizações Ao Vivo</label>
+              <input
+                type="number"
+                value={data.metricas.visualizacoesVivo}
+                onChange={(e) => setData({...data, metricas: {...data.metricas, visualizacoesVivo: parseInt(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Visualizações Depois</label>
+              <input
+                type="number"
+                value={data.metricas.visualizacoesDepois}
+                onChange={(e) => setData({...data, metricas: {...data.metricas, visualizacoesDepois: parseInt(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Reuniões Realizadas</label>
+              <input
+                type="number"
+                value={data.metricas.reunioesRealizadas}
+                onChange={(e) => setData({...data, metricas: {...data.metricas, reunioesRealizadas: parseInt(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Contratos Fechados</label>
+              <input
+                type="number"
+                value={data.metricas.contratosFechados}
+                onChange={(e) => setData({...data, metricas: {...data.metricas, contratosFechados: parseInt(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Faturamento Real</label>
+              <input
+                type="number"
+                value={data.metricas.faturamentoReal}
+                onChange={(e) => setData({...data, metricas: {...data.metricas, faturamentoReal: parseFloat(e.target.value) || 0}})}
+                className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-blue-50 p-6 rounded-lg border-2 border-blue-200">
+              <h3 className="text-lg font-semibold text-blue-900 mb-2">ROI Real</h3>
+              <p className="text-3xl font-bold text-blue-700">{calcularROI(data.metricas.faturamentoReal)}%</p>
+            </div>
+            <div className="bg-green-50 p-6 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-semibold text-green-900 mb-2">CAC</h3>
+              <p className="text-3xl font-bold text-green-700">{formatCurrency(parseFloat(calcularCAC()))}</p>
+            </div>
+            <div className="bg-purple-50 p-6 rounded-lg border-2 border-purple-200">
+              <h3 className="text-lg font-semibold text-purple-900 mb-2">Taxa de Conversão</h3>
+              <p className="text-3xl font-bold text-purple-700">
+                {data.metricas.leadsCapturados > 0 
+                  ? ((data.metricas.contratosFechados / data.metricas.leadsCapturados) * 100).toFixed(2)
+                  : 0}%
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
+</div>
